@@ -1,0 +1,3 @@
+Bundle-Name: translation-export-dispatcher
+Bundle-SymbolicName: com.example.translation.export.dispatcher.internal
+Bundle-Version: 1.0.0
