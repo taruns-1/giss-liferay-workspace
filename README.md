@@ -41,22 +41,22 @@
 
 **Team A** — edit `TeamAExportTranslationHandler.java`:
 ```java
-// Replace 10001 with Team A's real companyId
+// Replace ID with Team A's real companyId
 TranslationExportHandler.COMPANY_ID_PROPERTY + "=37328916970888"
 ```
 
 **Team B** — edit `TeamBExportTranslationHandler.java`:
 ```java
-// Replace 20001 with  Team B's real companyId
+// Replace ID with  Team B's real companyId
 TranslationExportHandler.COMPANY_ID_PROPERTY + "=45171477196753"
 ```
 ---
 
 ## What Happens at Runtime
 
-| Virtual Instance   | companyId | Handler invoked |
-|--------------------|-----------|-----------------|
-| Team A's instance  | 37328916970888 | `TeamAExportTranslationHandler` |
-| Team B's           | 45171477196753 | `TeamBExportTranslationHandler` |
+| Virtual Instance  | companyId | Handler invoked |
+|-------------------|-----------|-----------------|
+| Team A's instance | 37328916970888 | `TeamAExportTranslationHandler` |
+| Team B's instance | 45171477196753 | `TeamBExportTranslationHandler` |
 
 ---
