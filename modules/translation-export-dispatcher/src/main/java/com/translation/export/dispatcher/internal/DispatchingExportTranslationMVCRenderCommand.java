@@ -15,8 +15,7 @@ import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
-
-import static com.liferay.portal.kernel.portlet.bridges.mvc.constants.MVCRenderConstants.MVC_PATH_VALUE_SKIP_DISPATCH;
+import org.osgi.service.component.annotations.Reference;
 
 /**
  * Single MVCRenderCommand override for /translation/export_translation.
@@ -52,6 +51,9 @@ public class DispatchingExportTranslationMVCRenderCommand
             RenderRequest renderRequest, RenderResponse renderResponse)
             throws PortletException {
 
+        String originalJspPath = _originalMVCRenderCommand.render(
+                renderRequest, renderResponse);
+
         ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(
                 WebKeys.THEME_DISPLAY);
 
@@ -67,7 +69,7 @@ public class DispatchingExportTranslationMVCRenderCommand
 
         // No handler registered for this companyId.
         // Fall through to Liferay's out-of-the-box behaviour.
-        return MVC_PATH_VALUE_SKIP_DISPATCH;
+        return originalJspPath;
     }
 
 
@@ -86,6 +88,11 @@ public class DispatchingExportTranslationMVCRenderCommand
         _serviceTrackerMap.close();
     }
 
+
+    @Reference(
+            target = "(component.name=com.liferay.translation.web.internal.portlet.action.ExportTranslationMVCRenderCommand)"
+    )
+    private MVCRenderCommand _originalMVCRenderCommand;
 
     private ServiceTrackerMap<String, TranslationExportHandler>
             _serviceTrackerMap;
